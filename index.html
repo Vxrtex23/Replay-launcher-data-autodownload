@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Download Files</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        button {
+            background: #5865f2;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        a { color: #8da2ff; }
+    </style>
+</head>
+<body>
+
+    <h1>Your downloads are ready!</h1>
+    <p>Click below to download both files.</p>
+
+    <button onclick="downloadBoth()">
+        DOWNLOAD BOTH FILES
+    </button>
+
+    <p id="status"></p>
+
+    <script>
+        function downloadBoth() {
+            const ids = [
+                "12yU110MV8R-lTnBpmn-gLgNlENWBuHWX",
+                "1E0HURvhw1Q4av4q30TKQAAtbc-8Bv9sh"
+            ];
+
+            ids.forEach(id => {
+                const link = document.createElement("a");
+                link.href =
+                    "https://drive.google.com/uc?export=download&id=" + id;
+                link.target = "_blank";
+                link.rel = "noopener";
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+            });
+
+            document.getElementById("status").innerText =
+                "Download requests sent! Check your browser.";
+        }
+    </script>
+
+    <p>If a download doesn't start, use these links:</p>
+    <p><a href="https://drive.google.com/uc?export=download&id=12yU110MV8R-lTnBpmn-gLgNlENWBuHWX" target="_blank">Download file 1</a></p>
+    <p><a href="https://drive.google.com/uc?export=download&id=1E0HURvhw1Q4av4q30TKQAAtbc-8Bv9sh" target="_blank">Download file 2</a></p>
+
+</body>
+</html>
